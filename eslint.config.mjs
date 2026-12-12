@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The birthday invitation is its own Vite app with its own tooling.
+    "birthday-invitation/**",
   ]),
 ]);
 

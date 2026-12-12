@@ -38,6 +38,7 @@
   ],
   "exclude": [
     "node_modules",
-    "lib/poker.check.mts"
+    "lib/poker.check.mts",
+    "birthday-invitation"
   ]
 }

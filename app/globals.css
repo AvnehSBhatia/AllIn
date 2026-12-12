@@ -1,5 +1,6 @@
 @layer properties, theme, base, comp, components, utilities;
 @import "tailwindcss";
+@source not "../birthday-invitation";
 
 /* ---------- Tokens ----------
    A back room with money in it: black, felt so dark it is nearly black, one warm lamp, stained card stock, gold leaf.

@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+/* ───────────── Palette & type ─────────────
+   Velvet obsidian, champagne gold, silk cream, a breath of rose gold. */
+@theme {
+  --color-obsidian: #0b0b0d;
+  --color-velvet: #121117;
+  --color-plum: #1a1520;
+  --color-gold: #d4af37;
+  --color-gold-light: #f3e5ab;
+  --color-gold-deep: #8c6a1c;
+  --color-cream: #f9f6f0;
+  --color-ink: #1b1713;
+  --color-rose: #b76e79;
+  --color-rose-light: #e8c3b9;
+
+  --font-serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --font-sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 25rem;
+
+  --animate-shimmer: shimmer 7s linear infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-vinyl: spin 2.4s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-glow: glow 2.8s ease-in-out infinite;
+  --animate-bubble: bubble var(--dur, 9s) linear infinite;
+  --animate-grain: grain 1.2s steps(5) infinite;
+  --animate-ping-slow: ping-slow 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes grain {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    20% {
+      transform: translate(-4%, 3%);
+    }
+    40% {
+      transform: translate(3%, -5%);
+    }
+    60% {
+      transform: translate(-6%, -2%);
+    }
+    80% {
+      transform: translate(5%, 4%);
+    }
+  }
+  @keyframes ping-slow {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    80%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes shimmer {
+    to {
+      background-position: 200% center;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes glow {
+    0%,
+    100% {
+      box-shadow:
+        0 0 0 0 rgb(212 175 55 / 0.45),
+        0 10px 40px -10px rgb(212 175 55 / 0.55);
+    }
+    50% {
+      box-shadow:
+        0 0 0 10px rgb(212 175 55 / 0),
+        0 10px 60px -6px rgb(212 175 55 / 0.8);
+    }
+  }
+  @keyframes bubble {
+    0% {
+      transform: translate3d(0, 0, 0) scale(0.6);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate3d(var(--drift, 8px), -360px, 0) scale(1);
+      opacity: 0;
+    }
+  }
+}
+
+/* ───────────── Base ───────────── */
+@layer base {
+  html {
+    background: var(--color-obsidian);
+    color: var(--color-cream);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(212 175 55 / 0.35);
+    color: #fff;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+  button {
+    cursor: pointer;
+  }
+  input:-webkit-autofill,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-cream);
+    caret-color: var(--color-gold);
+    transition: background-color 99999s ease-in-out 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+/* ───────────── Signature finishes ───────────── */
+@layer components {
+  /* Spaced-out micro-labels */
+  .micro {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+  }
+
+  /* Lining, even-width numerals for the countdown and dates */
+  .numerals {
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings:
+      "lnum" 1,
+      "tnum" 1;
+  }
+
+  /* Foil-stamped gold text with a slow travelling glint */
+  .text-foil {
+    background-image: linear-gradient(
+      100deg,
+      #8c6a1c 0%,
+      #d4af37 18%,
+      #f6e8b4 34%,
+      #d4af37 48%,
+      #a8802a 64%,
+      #f0d98c 80%,
+      #8c6a1c 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: var(--animate-shimmer);
+  }
+
+  .bg-foil {
+    background-image: linear-gradient(115deg, #8c6a1c 0%, #c9a23c 20%, #f3e2a2 42%, #d4af37 58%, #a07a26 80%, #e6c977 100%);
+  }
+
+  .bg-foil-rose {
+    background-image: linear-gradient(120deg, #7d4b45 0%, #b76e79 25%, #f0cfc4 45%, #d4af37 70%, #9c6b3c 100%);
+  }
+
+  /* Hairline gold border that also works on see-through glass */
+  .gold-border {
+    position: relative;
+  }
+  .gold-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      rgb(243 229 171 / 0.9),
+      rgb(212 175 55 / 0.35) 30%,
+      rgb(212 175 55 / 0.12) 55%,
+      rgb(183 110 121 / 0.45) 80%,
+      rgb(243 229 171 / 0.7)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  /* Frosted glass */
+  .glass {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.015));
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 40px 80px -40px rgb(0 0 0 / 0.85);
+  }
+
+  /* A glint that sweeps across on hover */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 246 214 / 0.55) 48%, rgb(255 255 255 / 0.15) 52%, transparent 70%);
+    transform: translateX(-130%);
+    transition: transform 1.1s var(--ease-luxe);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .shimmer:hover::after,
+  .shimmer:focus-visible::after {
+    transform: translateX(130%);
+  }
+
+  /* Velvet: obsidian pile with a soft sheen and fibre */
+  .velvet {
+    background-color: #0f0d12;
+    background-image:
+      radial-gradient(120% 90% at 30% 0%, rgb(255 255 255 / 0.07), transparent 55%),
+      radial-gradient(90% 80% at 85% 110%, rgb(183 110 121 / 0.12), transparent 60%),
+      linear-gradient(160deg, #19161e 0%, #0d0c10 55%, #070608 100%);
+  }
+
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Cream card stock */
+  .paper {
+    background-color: var(--color-cream);
+    background-image:
+      radial-gradient(120% 80% at 20% 0%, rgb(255 255 255 / 0.9), transparent 60%),
+      radial-gradient(100% 70% at 100% 100%, rgb(212 175 55 / 0.12), transparent 60%),
+      linear-gradient(180deg, #fbf8f2, #f1ebdf);
+    color: var(--color-ink);
+  }
+
+  /* 3D helpers for flip cards and the envelope */
+  .preserve-3d {
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* Envelope liner: gold foil with an art-deco lattice */
+  .liner {
+    background-image:
+      repeating-linear-gradient(45deg, rgb(60 40 10 / 0.16) 0 1px, transparent 1px 10px),
+      repeating-linear-gradient(-45deg, rgb(60 40 10 / 0.16) 0 1px, transparent 1px 10px),
+      radial-gradient(80% 60% at 50% 0%, rgb(255 248 220 / 0.55), transparent 70%),
+      linear-gradient(165deg, #8c6a1c 0%, #e9cf7a 38%, #d4af37 58%, #9c7a28 100%);
+  }
+
+  /* Envelope faces, lit from the top left */
+  .face-left {
+    background: linear-gradient(105deg, #221e29 0%, #15121a 70%);
+  }
+  .face-right {
+    background: linear-gradient(255deg, #1a1720 0%, #0f0d12 70%);
+  }
+  .face-bottom {
+    background: linear-gradient(0deg, #121015 0%, #1d1a22 75%, #24202b 100%);
+  }
+  .face-flap {
+    background:
+      radial-gradient(60% 80% at 35% 0%, rgb(255 255 255 / 0.07), transparent 70%),
+      linear-gradient(180deg, #27222e 0%, #19161f 65%, #141118 100%);
+  }
+
+  /* Ticket: two notches punched out where the stub tears off */
+  .ticket {
+    --notch: 13px;
+    --tear: calc(100% - 104px);
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 var(--tear), #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% var(--tear), #0000 98%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 var(--tear), #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% var(--tear), #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
