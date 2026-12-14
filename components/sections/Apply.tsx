@@ -62,7 +62,7 @@ export function Apply() {
       <div {...i(9, { "--from": "0px 40px", "--spin": "-1.5deg" })} className="a mt-12 w-full max-w-[44rem] text-left">
         {config.applyUrl ? (
           <div className="card flex flex-col items-center gap-5 p-9 text-center md:p-12">
-            <p className="text-ink-2">Applications go through our form.</p>
+            <p className="text-ink-2">Applications go through Luma.</p>
             <a href={config.applyUrl} className="btn btn-brass" target="_blank" rel="noopener">
               Open the application <ArrowUpRight size={16} strokeWidth={1.75} />
             </a>

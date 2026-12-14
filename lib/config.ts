@@ -27,8 +27,8 @@ export const config = {
   /** Set to a real address to show it in the footer. "" hides it. */
   contactEmail: "", // TBA
 
-  /** NEXT_PUBLIC_APPLY_URL (env var) overrides this and swaps the form for a link. */
-  applyUrl: process.env.NEXT_PUBLIC_APPLY_URL ?? "",
+  /** Where every Apply button sends people. NEXT_PUBLIC_APPLY_URL (env var) overrides it; "" brings back the built-in form. */
+  applyUrl: process.env.NEXT_PUBLIC_APPLY_URL || "https://luma.com/7oxslbic",
 
   socials: [
     // TBA: e.g. { label: "Instagram", href: "https://instagram.com/..." }

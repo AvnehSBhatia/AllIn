@@ -74,7 +74,7 @@ export function Nav() {
       {open && (
         <div id="mobile-menu" className="fixed inset-x-0 top-[75px] bottom-0 overflow-y-auto bg-black px-5 pt-6 pb-10 lg:hidden">
           <ul>
-            {[...LEFT, ...RIGHT, { label: "Apply", href: "#apply" }].map((l) => (
+            {[...LEFT, ...RIGHT, { label: "Apply", href: config.applyUrl || "#apply" }].map((l) => (
               <li key={l.href} className="border-b border-hair-soft">
                 <a href={l.href} className="flex min-h-16 items-center font-display text-3xl text-ivory" onClick={() => setOpen(false)}>
                   {l.label}

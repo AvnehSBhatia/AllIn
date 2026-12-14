@@ -38,13 +38,11 @@ The form validates on both sides with the same zod schema (`lib/apply.ts`) and P
 
 **The route does not store anything yet.** It validates the payload, logs the email and role, and returns `{ ok: true }`, so every application is currently dropped. The plan is a Postgres database from the Vercel Marketplace; it needs the Vercel team chosen and the project linked first.
 
-To use an external form instead, set:
+Applications currently go to Luma: https://luma.com/7oxslbic (the default `applyUrl` in `lib/config.ts`). Every Apply button links there, and the Apply section shows a link in place of the form. To point somewhere else, set:
 
 ```bash
 NEXT_PUBLIC_APPLY_URL=https://forms.example.com/allin
 ```
-
-The Apply section then shows a link in place of the form.
 
 ## Screenshots
 
